@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title%}Dashboard {%endblock title%}</title>
+  <link rel="stylesheet" href="../static/dashboard.css">
+</head>
+
+<body>
+  <nav>
+    <div class="nav-left">
+      <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Profile" class="profile-icon" />
+      <span class="username">{{ session.get('user') }}</span>
+    </div>
+
+    <div class="logo">My Dashboard</div>
+
+    <div class="nav-links">
+      <!-- NOTES DROPDOWN -->
+      <div class="dropdown">
+        <button class="dropdown-btn">Notes ▾</button>
+        <div class="dropdown-content">
+          <a href="{{url_for('addnotes')}}">Add Notes</a>
+          <a href="{{url_for('viewallnotes')}}">View All Notes</a>
+          <a href="{{url_for('getexceldata')}}">Get Excel</a>
+        </div>
+      </div>
+
+      <!-- FILES DROPDOWN -->
+      <div class="dropdown">
+        <button class="dropdown-btn">Files ▾</button>
+        <div class="dropdown-content">
+          <a href="/uploadfile">Upload File</a>
+          <a href="/viewallfiles">View All Files</a>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="search-box">
+        <form action="{{url_for('search')}}" method="POST">
+          <input type="text" name="q" placeholder="Search..." />
+        </form>
+      </div>
+
+      <!-- LOGOUT -->
+      <a href="/userlogout"><button type="submit" class="logout-btn">Logout</button></a>
+
+    </div>
+  </nav>
+
+
+  <main>
+    {% block content%}
+    <div class="card">
+      <h1>Welcome to Your Dashboard</h1>
+      <p>Manage your notes, files, and account all in one place.</p>
+    </div>
+    {% endblock content%}
+  </main>
+</body>
+
+</html>
